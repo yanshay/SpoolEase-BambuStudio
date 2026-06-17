@@ -54,6 +54,7 @@
 
 #include "DeviceCore/DevManager.h"
 #include "libslic3r/Log.hpp"
+#include "spoolease/SpoolEaseFilamentTooltips.hpp"
 
 // A workaround for a set of issues related to text fitting into gtk widgets:
 #if defined(__WXGTK20__) || defined(__WXGTK3__)
@@ -1113,6 +1114,7 @@ bool PresetComboBox::add_ams_filaments(std::string selected, bool alias_name)
 
         int      item_id = Append(text, bmp.ConvertToImage(), &m_first_ams_filament + entry.first, item_style);
         SetFlag(GetCount() - 1, (int) FilamentAMSType::FROM_AMS);
+        Slic3r::SpoolEase::set_ams_filament_item_tooltip(*this, item_id, tray);
         if (show_nozzle_suffix) {
             wxString nozzle_suffix = compute_tray_nozzle_suffix(tray);
             if (!nozzle_suffix.IsEmpty())

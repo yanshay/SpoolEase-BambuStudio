@@ -55,7 +55,7 @@ if (MSVC)
         set(_boost_locale_directory_flag --directory "${BINARY_DIR_REL}/dep_Boost-prefix/src/dep_Boost")
     endif ()
     set(_boost_locale_patch_command
-        COMMAND "${GIT_EXECUTABLE}" apply ${_boost_locale_directory_flag} --verbose
+        COMMAND "${GIT_EXECUTABLE}" apply ${_boost_locale_directory_flag} --verbose --ignore-space-change --whitespace=fix
             "${CMAKE_CURRENT_LIST_DIR}/0002-Fix-Boost-Locale-CMake-source-group.patch")
 endif ()
 
